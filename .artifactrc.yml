@@ -1,23 +1,23 @@
 $schema: https://raw.githubusercontent.com/zokugun/artifact/v0.12.0/schemas/v4/install.json
 artifacts:
   "@daiyam/artifact-lang-js":
-    version: 0.15.2
+    version: 0.16.6
     requires:
       - "20"
   "@daiyam/artifact-lang-ts":
-    version: 0.11.4
+    version: 0.11.15
   "@daiyam/artifact-test-mocha-ts":
-    version: 0.6.1
+    version: 0.6.11
     features:
       - test
   "@daiyam/artifact-vsx-ts":
-    version: 0.11.22
+    version: 0.11.44
   "@daiyam/artifact-vsx-zokugun":
     version: 0.4.2
   "@daiyam/artifact-vsx-bundle-ncc":
-    version: 0.4.2
+    version: 0.4.3
   "@daiyam/artifact-gh-issuehub":
-    version: 0.6.6
+    version: 0.6.7
 variables:
   DISCUSSION_ID: 118
   ISSUE_ID: 117

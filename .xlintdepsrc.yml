@@ -1,0 +1,9 @@
+output:
+  mode: tui
+  columns:
+    - url
+    - module
+    - severity
+    - range
+    - fix
+    - expected

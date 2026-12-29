@@ -1,0 +1,12 @@
+publish:
+  commit:
+    header: v{version}
+  tag:
+    name: v{version}
+    message: Release version {version}
+  whenComplete:
+    open: https://github.com/zokugun/vscode-sync-settings/actions
+    delay: 3
+
+interactive:
+  commit: pause

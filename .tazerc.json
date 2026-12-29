@@ -4,7 +4,7 @@
 		"@types/vscode",
 		"commitlint/cli",
 		"lint-staged",
-		"release-it"
+		"katex"
 	],
 	"force": true,
 	"includeLocked": true,
