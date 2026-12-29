@@ -103,7 +103,7 @@ jobs:
 
       - name: Release
         if: env.RELEASE_EXISTS == 'no'
-        uses: softprops/action-gh-release@88b783939ccdbabad21b9a37510aed7fad5f2e60 # v3.0.5
+        uses: softprops/action-gh-release@b8fc24e13ab96efed5a0dd7ec0e96411a26065e3 # v3.1.0
         with:
           files: |
             ${{ env.VSIX_NAME }}
@@ -128,7 +128,7 @@ jobs:
 
       - name: Publish to Open VSX Registry
         if: env.PUBLISH_OPENVSX == 'yes'
-        uses: HaaLeo/publish-vscode-extension@ca5561daa085dee804bf9f37fe0165785a9b14db # v2.0.0
+        uses: HaaLeo/publish-vscode-extension@f72f8a435f000ee1119a21d8344a492cb3f116e7 # v2.2.0
         with:
           extensionFile: ${{ env.VSIX_NAME }}
           pat: ${{ secrets.TOKEN_OPENVSX }}
@@ -136,7 +136,7 @@ jobs:
 
       - name: Publish to Visual Studio Code Marketplace
         if: env.PUBLISH_VSCODE == 'yes'
-        uses: HaaLeo/publish-vscode-extension@ca5561daa085dee804bf9f37fe0165785a9b14db # v2.0.0
+        uses: HaaLeo/publish-vscode-extension@f72f8a435f000ee1119a21d8344a492cb3f116e7 # v2.2.0
         with:
           extensionFile: ${{ env.VSIX_NAME }}
           pat: ${{ secrets.TOKEN_VSCODE }}
