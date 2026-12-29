@@ -1,9 +1,9 @@
 import os from 'os';
 import path from 'path';
-import rewiremock from 'rewiremock';
 
 import { fs } from '../mocks/fs.js';
 import { process, vscode } from '../mocks/vscode.js';
+import rewiremock from '../utils/rewiremock.js';
 
 rewiremock('fs').with(fs);
 rewiremock(path.join('fs', 'promises')).with(fs.promises);

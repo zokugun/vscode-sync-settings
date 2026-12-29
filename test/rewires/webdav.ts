@@ -1,8 +1,7 @@
 import type { Readable, Writable } from 'stream';
 
-import rewiremock from 'rewiremock';
-
 import { fs } from '../mocks/fs.js';
+import rewiremock from '../utils/rewiremock.js';
 
 rewiremock('fs').with(fs);
 
