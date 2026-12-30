@@ -5,7 +5,7 @@ import yaml from 'yaml';
 
 import { context } from './mocks/context.js';
 import * as vscode from './mocks/vscode.js';
-import { RepositoryFactory, Settings } from './rewires/repository.js';
+import { Logger, RepositoryFactory, Settings } from './rewires/repository.js';
 import { fixtures } from './utils/fixtures.js';
 
 chai.use(chaiAsPromised);
@@ -212,6 +212,31 @@ describe('upload', () => {
 				disabled: [],
 				enabled: [],
 			}));
+		}); // }}}
+
+		it('data profiles without copyable files', async () => { // {{{
+			vol.fromJSON({
+				'/repository/profiles/main/profile.yml': profilesFxt.yml.empty,
+				'/user/globalStorage/storage.json': JSON.stringify({
+					userDataProfiles: [{ location: 'empty-profile' }],
+				}),
+			});
+			vol.mkdirSync('/user/profiles/empty-profile/globalStorage', { recursive: true });
+			vol.writeFileSync('/user/profiles/empty-profile/globalStorage/state.vscdb', 'state');
+
+			Logger.setup(false);
+			vscode.setSettings({
+				'syncSettings.resources': ['profiles'],
+			});
+
+			const repository = await RepositoryFactory.get();
+
+			await repository.upload();
+
+			expect(vscode.outputLines.pop()).to.eql('[info] serialize done');
+
+			expect(vol.existsSync('/repository/profiles/main/data/profiles/empty-profile/ui-state.yml')).to.be.true;
+			expect(vol.readFileSync('/repository/profiles/main/data/profiles/empty-profile/ui-state.yml', 'utf8')).to.eql('{}\n');
 		}); // }}}
 	});
 
