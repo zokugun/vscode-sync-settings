@@ -5,8 +5,8 @@ All notable changes to this project will be documented in this file.
 
 The format is based on [Keep a Changelog][keepachangelog], and this project adheres to [Semantic Versioning][semver].
 
-[Unreleased]
-------------
+[v0.21.3] | 2026-12-30
+----------------------
 
 ### Fixed
 
@@ -456,7 +456,8 @@ The format is based on [Keep a Changelog][keepachangelog], and this project adhe
 
 [keepachangelog]: https://keepachangelog.com/en/2.0.0/
 [semver]: https://semver.org/spec/v2.0.0.html
-[unreleased]: https://github.com/zokugun/vscode-sync-settings/compare/v0.21.2...HEAD
+[unreleased]: https://github.com/zokugun/vscode-sync-settings/compare/v0.21.3...HEAD
+[v0.21.3]: https://github.com/zokugun/vscode-sync-settings/releases/tag/v0.21.3
 [v0.21.2]: https://github.com/zokugun/vscode-sync-settings/releases/tag/v0.21.2
 [v0.21.1]: https://github.com/zokugun/vscode-sync-settings/releases/tag/v0.21.1
 [v0.21.0]: https://github.com/zokugun/vscode-sync-settings/releases/tag/v0.21.0
