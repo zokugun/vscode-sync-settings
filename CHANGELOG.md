@@ -11,6 +11,7 @@ The format is based on [Keep a Changelog][keepachangelog], and this project adhe
 ### Fixed
 
 - update dependency so unclosed directive don't break settings
+- some extensions were losing their uuid when disabled
 
 [v0.21.2] | 2026-07-07
 ----------------------

@@ -240,7 +240,7 @@ export abstract class Repository {
 		const metadatas: Record<string, Metadata> = {};
 
 		for(const { identifier, metadata, version } of extensionsJson) {
-			const uuid = metadata?.id ?? identifier?.uuid;
+			const uuid = identifier?.uuid ?? metadata?.id;
 
 			if(!identifier?.id || !uuid || !version) {
 				continue;
