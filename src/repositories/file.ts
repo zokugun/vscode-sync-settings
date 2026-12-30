@@ -1399,6 +1399,8 @@ export class FileRepository extends Repository {
 				const source = path.join(editorDataPath, location);
 				const destination = path.join(dataPath, location);
 
+				await fse.ensureDir(destination);
+
 				const files = await globby(['**', '!globalStorage', '!extensions.json'], {
 					cwd: source,
 					followSymbolicLinks: false,
